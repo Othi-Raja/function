@@ -1,0 +1,134 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Dark High-Tech Vintage Color System */
+    --background: 220 13% 8%;
+    --foreground: 45 100% 92%;
+
+    --card: 220 13% 10%;
+    --card-foreground: 45 100% 92%;
+
+    --popover: 220 13% 12%;
+    --popover-foreground: 45 100% 92%;
+
+    /* Cyber Orange Primary */
+    --primary: 25 100% 60%;
+    --primary-foreground: 220 13% 8%;
+
+    /* Dark Steel Secondary */
+    --secondary: 220 13% 15%;
+    --secondary-foreground: 45 100% 92%;
+
+    --muted: 220 13% 12%;
+    --muted-foreground: 45 30% 70%;
+
+    /* Electric Blue Accent */
+    --accent: 200 100% 60%;
+    --accent-foreground: 220 13% 8%;
+
+    --destructive: 0 75% 55%;
+    --destructive-foreground: 45 100% 92%;
+
+    --border: 220 13% 18%;
+    --input: 220 13% 15%;
+    --ring: 25 100% 60%;
+
+    --radius: 0.75rem;
+
+    /* Custom Design System Tokens */
+    --cyber-glow: 25 100% 60%;
+    --electric-blue: 200 100% 60%;
+    --neon-green: 120 100% 65%;
+    --vintage-gold: 45 100% 70%;
+    --steel-gray: 220 13% 25%;
+    
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(25 100% 60%), hsl(45 100% 70%));
+    --gradient-dark: linear-gradient(135deg, hsl(220 13% 8%), hsl(220 13% 12%));
+    --gradient-glow: linear-gradient(135deg, hsl(25 100% 60% / 0.2), hsl(200 100% 60% / 0.2));
+    
+    /* Shadows & Effects */
+    --shadow-glow: 0 0 30px hsl(var(--cyber-glow) / 0.3);
+    --shadow-electric: 0 0 20px hsl(var(--electric-blue) / 0.4);
+    --shadow-card: 0 8px 32px hsl(220 13% 4% / 0.4);
+    
+    /* Animations */
+    --transition-glow: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --animation-pulse: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    /* Enhanced Dark Mode - Even Darker */
+    --background: 220 15% 5%;
+    --foreground: 45 100% 95%;
+    --card: 220 15% 7%;
+    --card-foreground: 45 100% 95%;
+    --muted: 220 15% 10%;
+    --border: 220 15% 20%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground overflow-x-hidden;
+    background: radial-gradient(ellipse at top, hsl(220 13% 12%) 0%, hsl(220 13% 8%) 100%);
+    min-height: 100vh;
+  }
+}
+
+@layer utilities {
+  .glow-effect {
+    box-shadow: var(--shadow-glow);
+    transition: var(--transition-glow);
+  }
+  
+  .glow-effect:hover {
+    box-shadow: 0 0 40px hsl(var(--cyber-glow) / 0.5);
+  }
+  
+  .electric-glow {
+    box-shadow: var(--shadow-electric);
+  }
+  
+  .text-gradient {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  .bg-cyber-grid {
+    background-image: 
+      linear-gradient(hsl(var(--border)) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(var(--border)) 1px, transparent 1px);
+    background-size: 20px 20px;
+    opacity: 0.1;
+  }
+}
